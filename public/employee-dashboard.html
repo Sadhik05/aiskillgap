@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Portal - Attendance System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Employee Portal</a>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Profile Info -->
+            <div class="col-md-5 mb-4">
+                <div class="card p-4 text-center">
+                    <img id="empPhoto" src="" alt="Profile Photo" class="modal-avatar-lg mx-auto d-none">
+                    <div id="empPhotoPlaceholder" class="modal-avatar-lg bg-secondary d-flex align-items-center justify-content-center mx-auto text-white fs-1 fw-bold">?</div>
+                    
+                    <h3 id="empName" class="fw-bold mb-1">Loading...</h3>
+                    <p id="empDesig" class="text-accent mb-2">---</p>
+                    <span id="empDept" class="badge bg-primary mb-4">---</span>
+
+                    <div class="text-start border-top pt-3">
+                        <div class="mb-2"><small class="text-muted">Employee ID</small><br><span id="empId" class="fw-semibold">---</span></div>
+                        <div class="mb-2"><small class="text-muted">Email</small><br><span id="empEmail" class="fw-semibold">---</span></div>
+                        <div class="mb-2"><small class="text-muted">Mobile Number</small><br><span id="empMobile" class="fw-semibold">---</span></div>
+                        <div class="mb-2"><small class="text-muted">Address</small><br><span id="empAddress" class="fw-semibold">---</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Face Registration -->
+            <div class="col-md-7 mb-4">
+                <div class="card p-4">
+                    <h4 class="mb-3">Live Face Registration</h4>
+                    <p class="text-muted">To enable automated attendance, please take a clear picture of your face. Ensure you are in a well-lit area.</p>
+                    
+                    <div class="scanner-container mb-3 text-center bg-black position-relative" style="height: 350px; border-radius: 8px; overflow: hidden;">
+                        <video id="video" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+                        <div class="overlay" style="width: 200px; height: 200px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 2px dashed #0d6efd; border-radius: 50%;"></div>
+                    </div>
+
+                    <canvas id="canvas" class="d-none"></canvas>
+
+                    <div id="status" class="alert d-none"></div>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <button id="startCamBtn" class="btn btn-outline-primary">Start Camera</button>
+                        <button id="captureBtn" class="btn btn-primary px-4" disabled>Capture & Register Face</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/face-api.min.js"></script>
+    <script src="js/employee-dashboard.js"></script>
+</body>
+</html>
